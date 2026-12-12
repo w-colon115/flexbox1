@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Image Gallery</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+    <img src="img/centalbackground.png" alt="Background Image" class="background-image">
+    <header>
+        <h1>Commuter's Pov</h1>
+        <p>
+            My commute ends with a familiar visual rhythm as I transition from the open road to the classroom. 
+            As a commuter student, I photograph the overlooked markers of campus arrival—weathered parking garage signs, 
+            metal directional wayfinders, and engraved bronze plaques set into stone. These subtle, permanent landmarks 
+            guide my daily walk and anchor me to a space I only inhabit between classes. By documenting the physical 
+            thresholds of university life, this series captures the quiet, grounded sense of belonging found in the 
+            margins of a busy campus.
+        </p>
+    </header>
+    <main>
+        <section class="gallery">
+            <figure>
+                <img src="img/image01.png" alt="Image 1" class="gallery-image" onclick="openModal(this)">
+                <figcaption>Commincation Sign</figcaption>
+            </figure>
+            <figure>
+                <img src="img/image02.png" alt="Image 2" class="gallery-image" onclick="openModal(this)">
+                <figcaption>Design Poster</figcaption>
+            </figure>
+            <figure>
+                <img src="img/image03.png" alt="Image 3" class="gallery-image" onclick="openModal(this)">
+                <figcaption>Bronze Plaque</figcaption>
+            </figure>
+            <figure>
+                <img src="img/image04.png" alt="Image 4" class="gallery-image" onclick="openModal(this)">
+                <figcaption>South Garage</figcaption>
+            </figure>
+            <figure>
+                <img src="img/image05.png" alt="Image 5" class="gallery-image" onclick="openModal(this)">
+                <figcaption>Parking Levels</figcaption>
+            </figure>
+            <figure>
+                <img src="img/image06.png" alt="Image 6" class="gallery-image" onclick="openModal(this)">
+                <figcaption>Elevator 3 </figcaption>
+            </figure>
+            <figure>
+                <img src="img/image07.png" alt="Image 7" class="gallery-image" onclick="openModal(this)">
+                <figcaption>Digital</figcaption>
+            </figure>
+            <figure>
+                <img src="img/image08.png" alt="Image 8" class="gallery-image" onclick="openModal(this)">
+                <figcaption>Copernicus Garage</figcaption>
+            </figure>
+        </section>
+            
+            <!-- Modal structure -->
+            <div id="imageModal" class="modal">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <img class="modal-content" id="modalImage">
+                <div id="caption"></div>
+            </div>
+            
+ <script>
+// Open the modal
+function openModal(image) {
+    const modal = document.getElementById("imageModal");
+    const modalImage = document.getElementById("modalImage");
+    const caption = document.getElementById("caption");
+
+    modal.style.display = "flex"; // Centers the image & caption using Flexbox
+    modalImage.src = image.src; // Set the modal image source to the clicked image
+
+    // Uses your <figcaption> text if available, otherwise falls back to alt text
+    const figcaption = image.nextElementSibling;
+    caption.innerHTML = figcaption ? figcaption.innerHTML : image.alt;
+}
+
+// Close the modal
+function closeModal() {
+    const modal = document.getElementById("imageModal");
+    modal.style.display = "none"; // Hide the modal
+}
+
+// Optional: Close the modal if the user clicks outside the image on the dark background
+window.onclick = function(event) {
+    const modal = document.getElementById("imageModal");
+    if (event.target === modal) {
+        closeModal();
+    }
+};
+</script>
+    </main>
+    <footer>
+        <p>&copy; 2023 Responsive Gallery. All rights reserved.</p>
+    </footer>
+</body>
+</html>
